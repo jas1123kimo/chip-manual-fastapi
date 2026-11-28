@@ -1,3 +1,0 @@
-# Optional online and FAISS integrations; offline demo uses standard library only.
-openai>=2,<3
-faiss-cpu>=1.8,<2

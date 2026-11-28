@@ -1,25 +1,6 @@
-# Semiconductor RAG & Hybrid Search | 晶片文件智慧問答與檢索
+# PJ2 — Semiconductor RAG API | 晶片文件智慧問答
 
-One portfolio repository containing two complementary, independently runnable modules: a document RAG service and a retrieval-algorithm laboratory.
-
-## Portfolio modules
-
-- **RAG API (root):** FastAPI, PDF/HTML ingestion, OpenAI embeddings, persistent Qdrant, source-grounded generation and Docker.
-- **[Hybrid Vector Search Engine](vector-search-engine/README.md):** BM25, exact cosine/FAISS retrieval, reciprocal rank fusion (RRF), optional cross-encoder reranking, Recall@K, MRR and nDCG benchmarks.
-
-The hybrid engine is a standalone evaluation module, not yet wired into the root API's live Qdrant retrieval path. The two modules share a repository for portfolio presentation; each has its own entry point and dependencies.
-
-Run the retrieval lab without an API key:
-
-```bash
-cd vector-search-engine
-python demo.py --benchmark --k 3
-python -m unittest -v test_engine
-```
-
-Return to the repository root for the RAG API instructions below.
-
-## RAG API
+For the standalone BM25, FAISS, hybrid search and reranking project, see [PJ3 — Vector Search Engine](https://github.com/jas1123kimo/vector-search-engine).
 
 A Python/FastAPI retrieval-augmented generation (RAG) prototype using OpenAI Embeddings, Qdrant and the OpenAI Responses API. The original keyword search remains available without an API key.
 

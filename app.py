@@ -1,16 +1,28 @@
 """晶片手冊搜尋 API。啟動指令見 README.md。"""
 from pathlib import Path
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI
 from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field, field_validator
 
 from pdf_lookup import find_evidence
+from rag_api import router as rag_router, close_service
+
+
+@asynccontextmanager
+async def lifespan(app):
+    try:
+        yield
+    finally:
+        close_service()
 
 MANUAL = Path(__file__).with_name("demo_manual.pdf")
 app = FastAPI(
-    title="晶片手冊搜尋 API",
-    description="輸入中文問題或英文關鍵字，取得 DEMO-01 示範手冊的原文和頁碼。",
+    title="Chip Manual RAG API",
+    description="Keyword search, Qdrant semantic search and evidence-grounded RAG. Demo specifications are fictional.",
+    version="2.0.0",
+    lifespan=lifespan,
 )
 
 
@@ -44,3 +56,11 @@ def home():
 def search(request: SearchRequest) -> SearchResponse:
     hits = find_evidence(request.question, MANUAL)
     return SearchResponse(matches=[Match(page=page, text=text) for page, text in hits])
+
+
+@app.get('/healthz', tags=['Health'])
+def health():
+    return {'status': 'ok'}
+
+
+app.include_router(rag_router)
